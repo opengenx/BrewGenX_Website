@@ -101,6 +101,10 @@ export default function HeroSection() {
         end: isDesktop ? "+=150%" : "+=95%",
         pin: true,
         scrub: 0.9,
+        // scrolling before the intro ends: finish it so the two never fight
+        onUpdate: (self) => {
+          if (self.progress > 0.001 && intro.progress() < 1) intro.progress(1);
+        },
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onRefreshInit: () => {
@@ -112,12 +116,12 @@ export default function HeroSection() {
     tl.to("[data-copy]", { y: -90, opacity: 0, duration: 0.22, ease: "power2.in" }, 0)
       .to("[data-cue]", { opacity: 0, duration: 0.08 }, 0)
       // the kettle lifts away → the stream stretches downward, camera follows it
-      .to("[data-kettle]", { yPercent: -150, rotate: -32, duration: 0.42, ease: "power1.in" }, 0.02)
+      .fromTo("[data-kettle]", { yPercent: 0, rotate: -26 }, { yPercent: -150, rotate: -32, duration: 0.42, ease: "power1.in", immediateRender: false }, 0.02)
       .to(scene, { x: () => off.x, y: () => off.y, scale: isDesktop ? 1.5 : 1.35, duration: 0.34, ease: "power2.inOut" }, 0.04)
-      .to(p, { level: 0.97, duration: 0.3 }, 0.1)
+      .fromTo(p, { level: 0.84 }, { level: 0.97, duration: 0.3, immediateRender: false }, 0.1)
       .to(scene, { scale: 6.5, duration: 0.42, ease: "power3.in" }, 0.38)
-      .to(p, { flow: 0, duration: 0.14 }, 0.5)
-      .to(p, { steam: 0.25, duration: 0.2 }, 0.4)
+      .fromTo(p, { flow: 1 }, { flow: 0, duration: 0.14, immediateRender: false }, 0.5)
+      .fromTo(p, { steam: 1 }, { steam: 0.25, duration: 0.2, immediateRender: false }, 0.4)
       .to("[data-beans]", { opacity: 0, scale: 1.4, duration: 0.3 }, 0.4)
       .fromTo(
         "[data-flood]",
