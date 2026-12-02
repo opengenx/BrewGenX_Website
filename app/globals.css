@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-espresso: #17100d;
+  --color-roast: #2a1b15;
+  --color-coffee: #6f4028;
+  --color-caramel: #b97842;
+  --color-crema: #d9a066;
+  --color-cream: #f3e8d5;
+  --color-warm: #fff9f0;
+  --color-ink: #ede0d0;
+  --color-muted: #a8927d;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-brew: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+}
+
+html {
+  background: var(--color-espresso);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-espresso);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-caramel);
+  color: var(--color-espresso);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Utilities                                                          */
+/* ------------------------------------------------------------------ */
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: var(--gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-caramel);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Focus ring that fits the palette */
+:focus-visible {
+  outline: 2px solid var(--color-crema);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Intro states: hidden only when motion is allowed and JS is on.     */
+/*  (an inline script in <head> adds .motion-ok before first paint)    */
+/* ------------------------------------------------------------------ */
+.motion-ok [data-intro] {
+  opacity: 0;
+}
+.motion-ok [data-reveal-line] > span {
+  transform: translateY(110%);
+}
+
+/* Split-text line mask */
+[data-reveal-line] {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+[data-reveal-line] > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* CSS steam wisps (lightweight steam for cards) */
+@keyframes wisp {
+  0% {
+    transform: translate3d(0, 10%, 0) scaleX(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  60% {
+    transform: translate3d(6px, -55%, 0) scaleX(1.4);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(-4px, -110%, 0) scaleX(1.9);
+    opacity: 0;
+  }
+}
+.wisp {
+  animation: wisp 4.2s var(--ease-brew) infinite;
+  filter: blur(6px);
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes drip {
+  0% {
+    transform: translateY(-20px) scaleY(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(46px) scaleY(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide the native cursor only where the custom cursor is active */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
