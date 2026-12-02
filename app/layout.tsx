@@ -16,7 +16,10 @@ const sans = Manrope({
   display: "swap",
 });
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
   title: "BrewGenX — Specialty Coffee House",
   description:
     "Good days begin with great coffee. Single-origin espresso, slow filters and fresh pastries, roasted and brewed in-house.",
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
     title: "BrewGenX — Specialty Coffee House",
     description: "Slow down. Take a sip. Experience coffee differently.",
     type: "website",
-    images: ["/images/menu-latte-1600.webp"],
+    images: [`${base}/images/menu-latte-1600.webp`],
   },
 };
 
